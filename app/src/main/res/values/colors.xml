@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Basic colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand colors -->
+    <color name="primary">#660F2C</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="secondary">#F6DDCE</color>
+    <color name="on_secondary">#660F2C</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#FFFBF4</color>
+    <color name="surface">#FFFFFF</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#2C2222</color>
+    <color name="text_secondary">#776966</color>
+
+    <!-- Favorite card -->
+    <color name="favorite_card">#660F2C</color>
+    <color name="favorite_card_text">#FFF5DF</color>
+    <color name="favorite_card_author">#F5D9C6</color>
+
+    <!-- Icons and dividers -->
+    <color name="favorite">#AB3844</color>
+    <color name="icon">#886E69</color>
+    <color name="divider">#DED3C9</color>
+
+    <!-- Input fields -->
+    <color name="input_background">#FFFFFF</color>
+    <color name="input_border">#D7CABE</color>
+
+    <!-- Error -->
+    <color name="error">#B3261E</color>
+
 </resources>

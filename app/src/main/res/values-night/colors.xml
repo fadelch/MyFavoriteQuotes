@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Brand colors -->
+    <color name="primary">#FFADC2</color>
+    <color name="on_primary">#430019</color>
+    <color name="secondary">#50303A</color>
+    <color name="on_secondary">#FFADC2</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#191416</color>
+    <color name="surface">#271F22</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#FFF5EC</color>
+    <color name="text_secondary">#CBBABD</color>
+
+    <!-- Favorite card -->
+    <color name="favorite_card">#660F2C</color>
+    <color name="favorite_card_text">#FFF5DF</color>
+    <color name="favorite_card_author">#F5D9C6</color>
+
+    <!-- Icons and dividers -->
+    <color name="favorite">#FF8795</color>
+    <color name="icon">#CBBABD</color>
+    <color name="divider">#493B40</color>
+
+    <!-- Input fields -->
+    <color name="input_background">#271F22</color>
+    <color name="input_border">#89767E</color>
+
+    <!-- Error -->
+    <color name="error">#FFB4AB</color>
+
+</resources>
