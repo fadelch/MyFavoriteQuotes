@@ -25,4 +25,8 @@
 
     </style>
 
+    <style name="QuoteLogoShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">11dp</item>
+    </style>
 </resources>
