@@ -1,10 +1,11 @@
-package com.example.myfavoritequotes
+package com.example.myfavoritequotes.landing
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.myfavoritequotes.R
 import com.example.myfavoritequotes.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
     private lateinit var _binding: ActivityMainBinding
