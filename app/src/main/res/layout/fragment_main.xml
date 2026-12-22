@@ -221,6 +221,56 @@
         app:layout_constraintBottom_toTopOf="@id/layoutQuoteActions"
         tools:listitem="@layout/view_holder_quote"
         tools:itemCount="4" />
+    <!-- Empty State -->
+
+    <LinearLayout
+        android:id="@+id/layoutEmptyQuotes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/textViewAllQuotes"
+        app:layout_constraintBottom_toTopOf="@id/layoutQuoteActions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Empty State Icon -->
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_heart_outline"
+            android:contentDescription="@null"
+            app:tint="@color/icon" />
+
+        <!-- Empty State Title -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/no_quotes_yet"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:fontFamily="serif"
+            android:gravity="center" />
+
+        <!-- Empty State Description -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/empty_quotes_description"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp" />
+
+    </LinearLayout>
     <!-- Bottom Action Buttons -->
 
     <LinearLayout
