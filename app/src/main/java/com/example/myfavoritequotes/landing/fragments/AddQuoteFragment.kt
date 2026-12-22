@@ -4,14 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.viewModels
-import com.example.myfavoritequotes.databinding.FragmentAddQuoteBinding
-import com.example.myfavoritequotes.landing.viewmodels.AddQuoteViewModel
-import androidx.navigation.fragment.findNavController
 import androidx.core.widget.doAfterTextChanged
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import com.example.myfavoritequotes.R
 import com.example.myfavoritequotes.base.extensions.showToast
-
+import com.example.myfavoritequotes.databinding.FragmentAddQuoteBinding
+import com.example.myfavoritequotes.landing.viewmodels.AddQuoteViewModel
 class AddQuoteFragment: BaseFragment() {
     private lateinit var _binding: FragmentAddQuoteBinding
     private val _viewModel: AddQuoteViewModel by viewModels()
@@ -42,14 +41,35 @@ class AddQuoteFragment: BaseFragment() {
     }
     private fun setview(){
         updateQuoteCounter()
+        _binding.buttonSaveQuote.isEnabled = !_viewModel.isSaving()
     }
     private fun setlistener(){
         _binding.buttonSaveQuote.setOnClickListener {
             validateInputs()
         }
     }
-    private fun setObserves(){
+    private fun setObserves() {
 
+        _viewModel.liveQuoteId().removeObservers(viewLifecycleOwner)
+
+        _viewModel.liveQuoteId().observe(viewLifecycleOwner) { quoteId ->
+
+            if (!_viewModel.consumeSaveResult()) return@observe
+
+            _binding.buttonSaveQuote.isEnabled = true
+
+            if (quoteId != null) {
+
+                showToast(getString(R.string.quote_saved_successfully))
+
+                findNavController().popBackStack()
+
+            } else {
+
+                showToast(getString(R.string.quote_save_failed))
+
+            }
+        }
     }
     private fun updateQuoteCounter(){
         val count = _binding.editTextQuote.text.length
@@ -71,7 +91,7 @@ class AddQuoteFragment: BaseFragment() {
             _binding.editTextAuthor.requestFocus()
             return
         }
-        showToast(getString(R.string.validation_success))
+        saveQuote()
     }
     private fun getQuote(): String{
         val quote = _binding.editTextQuote.text.toString().trim()
@@ -89,5 +109,15 @@ class AddQuoteFragment: BaseFragment() {
 
     private fun isAuthorValid(): Boolean {
         return _viewModel.validateAuthor(getAuthor())
+    }
+
+    private fun saveQuote(){
+        _binding.buttonSaveQuote.isEnabled = false
+
+        _viewModel.insertQuote(
+            requireContext().applicationContext,
+            getQuote(),
+            getAuthor()
+        )
     }
 }
