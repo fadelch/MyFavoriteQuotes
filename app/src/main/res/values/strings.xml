@@ -13,4 +13,26 @@
 
     <string name="add_quote">Add quote</string>
     <string name="random_quote">Get a random quote</string>
+
+    <!-- Add Quote Screen -->
+
+    <string name="add_quote_title">Add a quote:</string>
+    <string name="back">Go back</string>
+
+    <string name="quote_text">Quote text</string>
+    <string name="quote_hint">Write your favorite quote here…</string>
+    <string name="quote_counter">%1$d / 500</string>
+
+    <string name="author_name">Author name</string>
+    <string name="author_hint">Enter author name</string>
+
+    <string name="set_as_favorite">Set as favorite</string>
+    <string name="favorite_description">Replaces your current favorite.</string>
+    <string name="save_quote">Save quote</string>
+
+    <!-- Validation Messages -->
+
+    <string name="error_empty_quote">Please enter a quote</string>
+    <string name="error_empty_author">Please enter the author name</string>
+    <string name="validation_success">All fields are valid</string>
 </resources>
