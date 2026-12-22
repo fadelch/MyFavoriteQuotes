@@ -8,10 +8,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.myfavoritequotes.databinding.FragmentMainBinding
 import com.example.myfavoritequotes.landing.viewmodels.MainViewModel
-
-class MainFragment: Fragment() {
+import androidx.navigation.fragment.findNavController
+import com.example.myfavoritequotes.R
+class MainFragment: BaseFragment() {
     private lateinit var  _binding: FragmentMainBinding
-    private  val _viewmMdel: MainViewModel by viewModels()
+    private  val _viewModel: MainViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -39,7 +40,11 @@ class MainFragment: Fragment() {
     }
 
     private fun setlistener() {
-
+        _binding.buttonAddQuote.setOnClickListener {
+            findNavController().navigate(
+                R.id.action_mainFragment_to_addQuoteFragment
+            )
+        }
     }
 
     private fun handleback() {
