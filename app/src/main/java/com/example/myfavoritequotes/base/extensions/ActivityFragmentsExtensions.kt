@@ -33,3 +33,20 @@ fun Fragment.showConfirmationDialog(
         }
         .show()
 }
+fun Fragment.showQuoteDialog(
+    quote: String,
+    author: String
+) {
+
+    val dialogContext = context ?: return
+
+    MaterialAlertDialogBuilder(dialogContext)
+        .setTitle(author)
+        .setMessage(quote)
+        .setPositiveButton(R.string.close) { dialog, _ ->
+
+            dialog.dismiss()
+
+        }
+        .show()
+}

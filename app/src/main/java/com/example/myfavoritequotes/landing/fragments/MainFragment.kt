@@ -1,6 +1,7 @@
 package com.example.myfavoritequotes.landing.fragments
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +11,11 @@ import com.example.myfavoritequotes.databinding.FragmentMainBinding
 import com.example.myfavoritequotes.landing.viewmodels.MainViewModel
 import androidx.navigation.fragment.findNavController
 import com.example.myfavoritequotes.R
-class MainFragment: BaseFragment() {
+import com.example.myfavoritequotes.base.IClicklister
+import com.example.myfavoritequotes.base.SQuotes
+import com.example.myfavoritequotes.landing.adapters.QuoteAdapter
+import com.example.myfavoritequotes.base.extensions.showQuoteDialog
+class MainFragment: BaseFragment(), IClicklister {
     private lateinit var  _binding: FragmentMainBinding
     private  val _viewModel: MainViewModel by viewModels()
 
@@ -18,7 +23,7 @@ class MainFragment: BaseFragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentMainBinding.inflate(
             inflater,container,false
         )
@@ -27,6 +32,9 @@ class MainFragment: BaseFragment() {
 
     override fun onStart() {
         super.onStart()
+
+        _viewModel.getQuotes(requireContext())
+
 
         setlistener()
         setview()
@@ -52,6 +60,40 @@ class MainFragment: BaseFragment() {
     }
 
     private fun setObserves() {
+     _viewModel.liveQuotes().removeObservers(viewLifecycleOwner)
+     _viewModel.liveQuotes().observe(viewLifecycleOwner){quotes ->
+         _binding.textViewQuotesCount.text= getString(R.string.quotes_saved,quotes.size)
+
+         _binding.recyclerViewQuotes.adapter = QuoteAdapter(quotes).apply {
+             inter = this@MainFragment
+         }
+     }
+    }
+
+    override fun onFavoriteClicked(quote: SQuotes) {
+
+        _viewModel.quote = quote
+
+        Log.d("MainFragment", "Favorite clicked: ${quote.id}")
+
+    }
+
+    override fun onItemClick(quote: SQuotes) {
+
+        _viewModel.quote = quote
+
+        showQuoteDialog(
+            quote.quote,
+            quote.author
+        )
+
+    }
+
+    override fun onItemLongClick(quote: SQuotes) {
+
+        _viewModel.quote = quote
+
+        Log.d("MainFragment", "Long click: ${quote.id}")
 
     }
 }

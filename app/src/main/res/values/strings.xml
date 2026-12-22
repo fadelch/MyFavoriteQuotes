@@ -50,4 +50,14 @@
     <!-- Room Database Messages -->
     <string name="quote_saved_successfully">Quote saved successfully</string>
     <string name="quote_save_failed">Failed to save quote. Please try again.</string>
+
+    <!-- Empty State -->
+
+    <string name="no_quotes_yet">No quotes yet</string>
+    <string name="empty_quotes_description">Save your first quote and start building your collection.</string>
+
+    <!-- Quote Presentation -->
+
+    <string name="quote_format">“%1$s”</string>
+    <string name="close">Close</string>
 </resources>
