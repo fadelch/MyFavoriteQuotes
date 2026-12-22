@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">My Favorite Quotes</string>
+    <string name="settings">Settings</string>
+    <!-- Favorite Quote Card -->
+    <string name="favorite_label">FAVORITE</string>
+    <string name="no_favorite_quote">No favorite yet</string>
+    <string name="favorite_hint">Tap a heart to choose one.</string>
+
+    <string name="all_quotes">All quotes</string>
+    <string name="quotes_saved">%1$d saved</string>
+    <string name="toggle_favorite">Toggle favorite</string>
+    <string name="forever_is_composed_of_nows">“Forever is composed of nows.”</string>
+
+    <string name="add_quote">Add quote</string>
+    <string name="random_quote">Get a random quote</string>
 </resources>

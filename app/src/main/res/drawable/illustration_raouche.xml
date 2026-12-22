@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="232dp"
+    android:height="164dp"
+    android:viewportWidth="232"
+    android:viewportHeight="164">
+
+    <path
+        android:fillColor="#F28B66"
+        android:pathData="M130,72a37,37 0 1,0 74,0a37,37 0 1,0 -74,0Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#EFB089"
+        android:strokeWidth="0.85"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeAlpha="0.74"
+        android:pathData="M65 118H232M101 111H232M127 108H192M72 129H232M55 123h21m5 0h47m8 0h88M27 135h21m9 0h67m12 0h38m10 0h48m-192 7h19m8 0h25m6 0h63m7 0h64M7 148h22m8 0h79m8 0h40m7 0h61M22 154h12m8 0h24m10 0h58m8 0h41m10 0h39M1 160h18m6 0h79m9 0h47m8 0h64" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFD4AC"
+        android:strokeWidth="1.35"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M107 59q6-1 10 4 2-6 9-8m-36 18q5-1 8 3 2-5 7-6M125 34q4 0 7 3 2-5 7-6" />
+
+    <path
+        android:fillColor="@color/favorite_card"
+        android:strokeColor="#EFB089"
+        android:strokeWidth="1.35"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M117 120l4-9 6-4 5-10 7-5 2-11 7-5 4-14 8-2 5 2 8-2 11 6 5-1 7 9 3 11 4 1 9 15 3 10 9 10h-42c1-9-1-16-4-21l-5-5-8-1-5 3-7 13-1 10Z" />
+
+    <path
+        android:fillColor="@color/favorite_card"
+        android:strokeColor="#EFB089"
+        android:strokeWidth="1.35"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M69 123l5-7 7-3 3-10 6-4 2-7 8-2 5 4 3 12 4 3 3 14Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#EFB089"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M122 119l13-17 4-1 5-13 9-8 3-12m-30 52 14-13 6-12 10-10 2-9 4-5 3-9M134 119l5-7 6-5 9-14 7-6 5-12 4-2 3-10m-31 55 4-9 8-6 5-10 9-4 5-9 4-14m-6 25 9-12 2-11m-4 25 5-9 5-3 1-12m-6 29 3-10 6-7 1-6m-5 28 3-12 4-6m-4 26 5-15 4-4m-8 27 9-18m-3 18 5-11m1 10 3-5m-21 6 1-8m-110 9 10-13 5-3 5-12m-15 28 8-8 4-8 6-7m-11 23 6-8 6-4 1-7m-4 18 6-9m-1 8 4-4" />
+</vector>
