@@ -18,4 +18,8 @@ interface SQuoteDao {
     @Query("DELETE FROM QUOTES WHERE id = :id")
     suspend fun deleteQuoteById(id: Long): Int
 
+    @Query("SELECT * FROM QUOTES WHERE id = :id")
+    suspend fun getQuoteById(id: Long): SQuotes?
+
+
 }
