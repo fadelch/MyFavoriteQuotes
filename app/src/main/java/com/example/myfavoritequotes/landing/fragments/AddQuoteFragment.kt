@@ -41,7 +41,9 @@ class AddQuoteFragment: BaseFragment() {
     }
     private fun setview(){
         updateQuoteCounter()
+
         _binding.buttonSaveQuote.isEnabled = !_viewModel.isSaving()
+        _binding.switchFavorite.isEnabled = !_viewModel.isSaving()
     }
     private fun setlistener(){
         _binding.buttonSaveQuote.setOnClickListener {
@@ -57,10 +59,23 @@ class AddQuoteFragment: BaseFragment() {
             if (!_viewModel.consumeSaveResult()) return@observe
 
             _binding.buttonSaveQuote.isEnabled = true
+            _binding.switchFavorite.isEnabled = true
 
             if (quoteId != null) {
 
-                showToast(getString(R.string.quote_saved_successfully))
+                if (_viewModel.favoriteSaveFailed()) {
+
+                    showToast(
+                        getString(R.string.quote_saved_favorite_failed)
+                    )
+
+                } else {
+
+                    showToast(
+                        getString(R.string.quote_saved_successfully)
+                    )
+
+                }
 
                 findNavController().popBackStack()
 
@@ -103,6 +118,11 @@ class AddQuoteFragment: BaseFragment() {
         return author
     }
 
+    private fun isFavorite(): Boolean {
+
+        return _binding.switchFavorite.isChecked
+
+    }
     private fun isQuoteValid(): Boolean {
         return _viewModel.validateQuote(getQuote())
     }
@@ -111,13 +131,16 @@ class AddQuoteFragment: BaseFragment() {
         return _viewModel.validateAuthor(getAuthor())
     }
 
-    private fun saveQuote(){
+    private fun saveQuote() {
+
         _binding.buttonSaveQuote.isEnabled = false
+        _binding.switchFavorite.isEnabled = false
 
         _viewModel.insertQuote(
             requireContext().applicationContext,
             getQuote(),
-            getAuthor()
+            getAuthor(),
+            isFavorite()
         )
     }
 }

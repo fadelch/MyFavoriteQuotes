@@ -5,7 +5,6 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.example.myfavoritequotes.databinding.FragmentMainBinding
 import com.example.myfavoritequotes.landing.viewmodels.MainViewModel
@@ -15,6 +14,8 @@ import com.example.myfavoritequotes.base.IClicklister
 import com.example.myfavoritequotes.base.SQuotes
 import com.example.myfavoritequotes.landing.adapters.QuoteAdapter
 import com.example.myfavoritequotes.base.extensions.showQuoteDialog
+import com.example.myfavoritequotes.base.extensions.showToast
+import androidx.recyclerview.widget.LinearLayoutManager
 class MainFragment: BaseFragment(), IClicklister {
     private lateinit var  _binding: FragmentMainBinding
     private  val _viewModel: MainViewModel by viewModels()
@@ -34,16 +35,20 @@ class MainFragment: BaseFragment(), IClicklister {
         super.onStart()
 
         _viewModel.getQuotes(requireContext())
-
+        _viewModel.getFavoriteQuote(requireContext())
 
         setlistener()
         setview()
-        handleback()
         setObserves()
-
-
     }
     private fun setview() {
+
+        _binding.recyclerViewQuotes.layoutManager =
+            LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.VERTICAL,
+                false
+            )
 
     }
 
@@ -53,28 +58,128 @@ class MainFragment: BaseFragment(), IClicklister {
                 R.id.action_mainFragment_to_addQuoteFragment
             )
         }
-    }
+        _binding.cardViewFavorite.setOnClickListener {
 
-    private fun handleback() {
+            _viewModel.liveFavoriteQuote().value?.let { favoriteQuote ->
 
+                showQuoteDialog(
+                    favoriteQuote.quote,
+                    favoriteQuote.author
+                )
+
+            }
+        }
     }
 
     private fun setObserves() {
-     _viewModel.liveQuotes().removeObservers(viewLifecycleOwner)
-     _viewModel.liveQuotes().observe(viewLifecycleOwner){quotes ->
-         _binding.textViewQuotesCount.text= getString(R.string.quotes_saved,quotes.size)
 
-         _binding.recyclerViewQuotes.adapter = QuoteAdapter(quotes).apply {
-             inter = this@MainFragment
-         }
-     }
+        _viewModel.liveQuotes().removeObservers(viewLifecycleOwner)
+
+        _viewModel.liveQuotes().observe(viewLifecycleOwner) { quotes ->
+
+            _binding.textViewQuotesCount.text =
+                getString(R.string.quotes_saved, quotes.size)
+
+            _binding.recyclerViewQuotes.adapter =
+                QuoteAdapter(quotes).apply {
+
+                    inter = this@MainFragment
+
+                    updateFavorite(
+                        _viewModel.liveFavoriteQuote().value?.id
+                    )
+                }
+        }
+
+        _viewModel.liveFavoriteQuote().removeObservers(viewLifecycleOwner)
+
+        _viewModel.liveFavoriteQuote().observe(viewLifecycleOwner) { favoriteQuote ->
+
+            val adapter = _binding.recyclerViewQuotes.adapter as? QuoteAdapter
+
+            adapter?.updateFavorite(favoriteQuote?.id)
+            handleFavoriteQuote(favoriteQuote)
+        }
+        _viewModel.liveFavoriteError().removeObservers(viewLifecycleOwner)
+
+        _viewModel.liveFavoriteError().observe(viewLifecycleOwner) { error ->
+
+            error?.let {
+
+                showToast(getString(it))
+
+                _viewModel.clearFavoriteError()
+
+            }
+        }
+
+        _viewModel.liveQuotes().observe(viewLifecycleOwner) { quotes ->
+
+            handleEmptyState(quotes)
+
+            _binding.textViewQuotesCount.text =
+                getString(R.string.quotes_saved, quotes.size)
+
+            _binding.recyclerViewQuotes.adapter =
+                QuoteAdapter(quotes).apply {
+
+                    inter = this@MainFragment
+
+                    updateFavorite(
+                        _viewModel.liveFavoriteQuote().value?.id
+                    )
+                }
+        }
+    }
+
+    private fun handleFavoriteQuote(favoriteQuote: SQuotes?) {
+
+        if (favoriteQuote != null) {
+
+            val quoteText = favoriteQuote.quote.trim()
+                .removeSurrounding("“", "”")
+                .removeSurrounding("\"")
+
+            _binding.textViewFavoriteQuote.text =
+                getString(R.string.quote_format, quoteText)
+
+            _binding.textViewFavoriteAuthor.text =
+                favoriteQuote.author
+
+        } else {
+
+            _binding.textViewFavoriteQuote.text =
+                getString(R.string.no_favorite_quote)
+
+            _binding.textViewFavoriteAuthor.text =
+                getString(R.string.favorite_hint)
+
+        }
+    }
+
+    private fun handleEmptyState(quotes: ArrayList<SQuotes>) {
+
+        if (quotes.isEmpty()) {
+
+            _binding.layoutEmptyQuotes.visibility = View.VISIBLE
+            _binding.recyclerViewQuotes.visibility = View.GONE
+
+        } else {
+
+            _binding.layoutEmptyQuotes.visibility = View.GONE
+            _binding.recyclerViewQuotes.visibility = View.VISIBLE
+
+        }
     }
 
     override fun onFavoriteClicked(quote: SQuotes) {
 
         _viewModel.quote = quote
 
-        Log.d("MainFragment", "Favorite clicked: ${quote.id}")
+        _viewModel.toggleFavoriteQuote(
+            requireContext(),
+            quote
+        )
 
     }
 

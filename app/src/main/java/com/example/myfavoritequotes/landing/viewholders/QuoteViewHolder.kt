@@ -24,4 +24,20 @@ class QuoteViewHolder(
         binding.textViewAuthor.text = quote.author
 
     }
+    fun bindFavorite(isFavorite: Boolean) {
+
+        if (isFavorite) {
+
+            binding.imageButtonFavorite.setImageResource(
+                R.drawable.ic_heart_filled
+            )
+
+        } else {
+
+            binding.imageButtonFavorite.setImageResource(
+                R.drawable.ic_heart_outline
+            )
+
+        }
+    }
 }
