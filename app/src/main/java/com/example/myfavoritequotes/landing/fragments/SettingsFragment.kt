@@ -13,10 +13,35 @@ import com.example.myfavoritequotes.base.extensions.showToast
 import com.example.myfavoritequotes.landing.viewmodels.SettingsViewModel
 import com.example.myfavoritequotes.base.extensions.showConfirmationDialog
 import com.example.myfavoritequotes.base.DataStoreManager
+import android.util.Log
+import android.content.ActivityNotFoundException
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
+import com.example.myfavoritequotes.landing.viewmodels.ExportViewModel
+import com.example.myfavoritequotes.base.extensions.openWebsite
 class SettingsFragment : BaseFragment() {
 
     private lateinit var _binding: FragmentSettingsBinding
     private val _viewModel: SettingsViewModel by activityViewModels()
+    private val _exportViewModel: ExportViewModel by viewModels()
+
+    private val _exportLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("text/plain")
+    ) { uri ->
+
+        if (uri != null) {
+
+            _exportViewModel.saveQuotesToFile(
+                requireContext(),
+                uri
+            )
+
+        } else {
+
+            _exportViewModel.resetExport()
+
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,7 +71,7 @@ class SettingsFragment : BaseFragment() {
 
     private fun setview() {
 
-        updateClearButton()
+        updateCollectionButtons()
 
     }
 
@@ -100,10 +125,26 @@ class SettingsFragment : BaseFragment() {
 
                     _viewModel.clearAllQuotes(requireContext())
 
-                    updateClearButton()
+                    updateCollectionButtons()
 
                 }
             )
+        }
+
+        _binding.buttonExportQuotes.setOnClickListener {
+
+            _exportViewModel.getQuotesForExport(
+                requireContext()
+            )
+
+        }
+
+        _binding.buttonPortfolio.setOnClickListener {
+
+            openWebsite(
+                getString(R.string.portfolio_url)
+            )
+
         }
     }
     private fun setObserves() {
@@ -114,7 +155,7 @@ class SettingsFragment : BaseFragment() {
 
             handleQuotesCount(count)
 
-            updateClearButton()
+            updateCollectionButtons()
 
         }
 
@@ -145,7 +186,7 @@ class SettingsFragment : BaseFragment() {
 
             if (!_viewModel.consumeClearResult()) return@observe
 
-            updateClearButton()
+            updateCollectionButtons()
 
             if (isCleared) {
 
@@ -190,6 +231,50 @@ class SettingsFragment : BaseFragment() {
         }
 
 
+        _exportViewModel.liveExportReady().removeObservers(viewLifecycleOwner)
+
+        _exportViewModel.liveExportReady().observe(viewLifecycleOwner) { isReady ->
+
+            if (isReady && _exportViewModel.consumeExportReady()) {
+
+                openFilePicker()
+
+            }
+        }
+
+        _exportViewModel.liveExportBusy().removeObservers(viewLifecycleOwner)
+
+        _exportViewModel.liveExportBusy().observe(viewLifecycleOwner) { isBusy ->
+
+            handleExportLoading(isBusy)
+
+        }
+
+        _exportViewModel.liveError().removeObservers(viewLifecycleOwner)
+
+        _exportViewModel.liveError().observe(viewLifecycleOwner) { error ->
+
+            error?.let {
+
+                showToast(getString(it))
+
+                _exportViewModel.clearError()
+
+            }
+        }
+
+        _exportViewModel.liveExportSuccess().removeObservers(viewLifecycleOwner)
+
+        _exportViewModel.liveExportSuccess().observe(viewLifecycleOwner) { isSuccess ->
+
+            if (isSuccess && _exportViewModel.consumeExportSuccess()) {
+
+                showToast(
+                    getString(R.string.export_success)
+                )
+
+            }
+        }
     }
     private fun handleFavoriteQuote(favoriteQuote: SQuotes?) {
 
@@ -229,14 +314,19 @@ class SettingsFragment : BaseFragment() {
         }
     }
 
-    private fun updateClearButton() {
+    private fun updateCollectionButtons() {
 
         val count = _viewModel.liveQuotesCount().value
 
         val isClearing = _viewModel.isClearing()
 
+        val isExporting = _exportViewModel.liveExportBusy().value == true
+
         _binding.buttonClearAllQuotes.isEnabled =
-            (count ?: 0) > 0 && !isClearing
+            (count ?: 0) > 0 && !isClearing && !isExporting
+
+        _binding.buttonExportQuotes.isEnabled =
+            !isExporting && !isClearing
 
     }
 
@@ -276,6 +366,47 @@ class SettingsFragment : BaseFragment() {
         _binding.buttonDarkMode.isEnabled = !isBusy
 
         _binding.buttonSystemMode.isEnabled = !isBusy
+
+    }
+
+    private fun openFilePicker() {
+
+        try {
+
+            _exportLauncher.launch(
+                getString(R.string.export_file_name)
+            )
+
+        } catch (e: ActivityNotFoundException) {
+
+            Log.e("ExportQuotes", "File picker unavailable", e)
+
+            _exportViewModel.resetExport()
+
+            showToast(getString(R.string.export_failed))
+
+        }
+    }
+
+    private fun handleExportLoading(isBusy: Boolean) {
+
+        if (isBusy) {
+
+            _binding.progressBarExport.visibility = View.VISIBLE
+
+            _binding.buttonExportQuotes.text =
+                getString(R.string.exporting_quotes)
+
+        } else {
+
+            _binding.progressBarExport.visibility = View.GONE
+
+            _binding.buttonExportQuotes.text =
+                getString(R.string.export_quotes)
+
+        }
+
+        updateCollectionButtons()
 
     }
 }
