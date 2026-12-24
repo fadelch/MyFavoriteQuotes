@@ -12,6 +12,10 @@ import com.example.myfavoritequotes.base.SQuotes
 import com.example.myfavoritequotes.base.extensions.showToast
 import com.example.myfavoritequotes.landing.viewmodels.AddQuoteViewModel
 import androidx.navigation.fragment.findNavController
+import com.example.myfavoritequotes.base.extensions.animateButtonPress
+import android.animation.ValueAnimator
+import androidx.core.animation.doOnEnd
+import com.example.myfavoritequotes.base.extensions.animateRandomQuote
 class RandomQuoteFragment : BaseFragment() {
 
     private lateinit var _binding: FragmentRandomQuoteBinding
@@ -19,6 +23,10 @@ class RandomQuoteFragment : BaseFragment() {
     private val _viewModel: RandomQuoteViewModel by viewModels()
 
     private val _addQuoteViewModel: AddQuoteViewModel by viewModels()
+
+    private var _previousQuote: SQuotes? = null
+
+    private var _quoteAnimator: ValueAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -47,6 +55,7 @@ class RandomQuoteFragment : BaseFragment() {
     private fun setview() {
 
         updateButtons()
+        handleButtonAnimations()
 
     }
 
@@ -73,9 +82,7 @@ class RandomQuoteFragment : BaseFragment() {
 
         _viewModel.liveRandomQuote().observe(viewLifecycleOwner) { quote ->
 
-            handleRandomQuote(quote)
-
-            updateButtons()
+            handleRandomQuoteAnimation(quote)
 
         }
 
@@ -182,22 +189,28 @@ class RandomQuoteFragment : BaseFragment() {
 
     private fun updateButtons() {
 
-        val isLoading = _viewModel.liveLoading().value == true
+        val isLoading =
+            _viewModel.liveLoading().value == true
 
-        val isSaving = _addQuoteViewModel.isSaving()
+        val isSaving =
+            _addQuoteViewModel.isSaving()
 
-        val hasQuote = _viewModel.liveRandomQuote().value != null
+        val hasQuote =
+            _viewModel.liveRandomQuote().value != null
+
+        val isAnimating =
+            _quoteAnimator != null
 
         _binding.buttonSaveQuote.isEnabled =
-            hasQuote && !isLoading && !isSaving
+            hasQuote && !isLoading && !isSaving && !isAnimating
 
         _binding.buttonAnotherQuote.isEnabled =
-            !isLoading && !isSaving
+            !isLoading && !isSaving && !isAnimating
 
         _binding.switchFavorite.isEnabled =
-            hasQuote && !isLoading && !isSaving
-    }
+            hasQuote && !isLoading && !isSaving && !isAnimating
 
+    }
     private fun saveQuote() {
 
         val quote = _viewModel.liveRandomQuote().value
@@ -214,5 +227,96 @@ class RandomQuoteFragment : BaseFragment() {
             updateButtons()
 
         }
+    }
+
+    private fun handleButtonAnimations() {
+
+        _binding.buttonAnotherQuote.animateButtonPress()
+
+        _binding.buttonSaveQuote.animateButtonPress()
+
+        _binding.imageButtonBack.animateButtonPress(0.90f)
+
+    }
+
+    private fun handleRandomQuoteAnimation(
+        quote: SQuotes?
+    ) {
+
+        quote ?: return
+
+        val previousQuote = _previousQuote
+
+        if (previousQuote == null) {
+
+            _previousQuote = quote
+
+            handleRandomQuote(quote)
+
+            updateButtons()
+
+            return
+        }
+
+        if (previousQuote.quote == quote.quote &&
+            previousQuote.author == quote.author
+        ) {
+
+            updateButtons()
+
+            return
+        }
+
+        _quoteAnimator?.end()
+
+        val animation = _binding.textViewRandomQuote.animateRandomQuote(
+            _binding.textViewRandomAuthor,
+            onChange = {
+
+                _previousQuote = quote
+
+                handleRandomQuote(quote)
+
+            }
+        )
+
+        _quoteAnimator = animation
+
+        updateButtons()
+
+        animation.doOnEnd {
+
+            _binding.textViewRandomQuote.alpha = 1f
+
+            _binding.textViewRandomAuthor.alpha = 1f
+
+            _quoteAnimator = null
+
+            updateButtons()
+
+        }
+
+        animation.start()
+
+    }
+
+    override fun onStop() {
+
+        _quoteAnimator?.end()
+
+        super.onStop()
+
+    }
+
+    override fun onDestroyView() {
+
+        _quoteAnimator?.cancel()
+
+        _quoteAnimator = null
+
+        _previousQuote = null
+
+        super.onDestroyView()
+
     }
 }

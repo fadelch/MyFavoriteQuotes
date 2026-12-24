@@ -11,6 +11,7 @@ import com.example.myfavoritequotes.R
 import com.example.myfavoritequotes.base.extensions.showToast
 import com.example.myfavoritequotes.databinding.FragmentAddQuoteBinding
 import com.example.myfavoritequotes.landing.viewmodels.AddQuoteViewModel
+import com.example.myfavoritequotes.base.extensions.animateButtonPress
 class AddQuoteFragment: BaseFragment() {
     private lateinit var _binding: FragmentAddQuoteBinding
     private val _viewModel: AddQuoteViewModel by viewModels()
@@ -39,11 +40,18 @@ class AddQuoteFragment: BaseFragment() {
         handleback(_binding.imageButtonBack)
         setObserves()
     }
-    private fun setview(){
+    private fun setview() {
+
         updateQuoteCounter()
 
-        _binding.buttonSaveQuote.isEnabled = !_viewModel.isSaving()
-        _binding.switchFavorite.isEnabled = !_viewModel.isSaving()
+        _binding.buttonSaveQuote.isEnabled =
+            !_viewModel.isSaving()
+
+        _binding.switchFavorite.isEnabled =
+            !_viewModel.isSaving()
+
+        handleButtonAnimations()
+
     }
     private fun setlistener(){
         _binding.buttonSaveQuote.setOnClickListener {
@@ -142,5 +150,13 @@ class AddQuoteFragment: BaseFragment() {
             getAuthor(),
             isFavorite()
         )
+    }
+
+    private fun handleButtonAnimations() {
+
+        _binding.buttonSaveQuote.animateButtonPress()
+
+        _binding.imageButtonBack.animateButtonPress(0.90f)
+
     }
 }

@@ -16,18 +16,34 @@ import com.example.myfavoritequotes.base.extensions.showQuoteDialog
 import com.example.myfavoritequotes.base.extensions.showToast
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.myfavoritequotes.base.extensions.showConfirmationDialog
+import com.example.myfavoritequotes.base.extensions.animateQuoteEntrance
+import com.example.myfavoritequotes.base.extensions.animateFavoriteQuote
+import com.example.myfavoritequotes.base.extensions.animateButtonPress
 class MainFragment: BaseFragment(), IClicklister {
     private lateinit var  _binding: FragmentMainBinding
     private  val _viewModel: MainViewModel by viewModels()
+
+    private var _hasAnimatedQuotes = false
+    private var _previousFavoriteId: Long? = null
+
+    private var _hasLoadedFavorite = false
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+
         _binding = FragmentMainBinding.inflate(
-            inflater,container,false
+            inflater, container, false
         )
+
+        _hasAnimatedQuotes = false
+
+        _previousFavoriteId = null
+
+        _hasLoadedFavorite = false
+
         return _binding.root
     }
 
@@ -49,6 +65,17 @@ class MainFragment: BaseFragment(), IClicklister {
                 LinearLayoutManager.VERTICAL,
                 false
             )
+
+        handleButtonAnimations()
+
+    }
+    private fun handleButtonAnimations() {
+
+        _binding.buttonAddQuote.animateButtonPress()
+
+        _binding.fabRandomQuote.animateButtonPress(0.90f)
+
+        _binding.imageButtonSettings.animateButtonPress(0.90f)
 
     }
 
@@ -97,6 +124,8 @@ class MainFragment: BaseFragment(), IClicklister {
 
         _viewModel.liveQuotes().observe(viewLifecycleOwner) { quotes ->
 
+            handleEmptyState(quotes)
+
             _binding.textViewQuotesCount.text =
                 getString(R.string.quotes_saved, quotes.size)
 
@@ -109,20 +138,25 @@ class MainFragment: BaseFragment(), IClicklister {
                         _viewModel.liveFavoriteQuote().value?.id
                     )
                 }
+
+            handleQuoteAnimation(quotes)
+
         }
-
-
 
         _viewModel.liveFavoriteQuote().removeObservers(viewLifecycleOwner)
 
         _viewModel.liveFavoriteQuote().observe(viewLifecycleOwner) { favoriteQuote ->
 
-            val adapter = _binding.recyclerViewQuotes.adapter as? QuoteAdapter
+            val adapter =
+                _binding.recyclerViewQuotes.adapter as? QuoteAdapter
 
             adapter?.updateFavorite(favoriteQuote?.id)
-            handleFavoriteQuote(favoriteQuote)
-        }
 
+            handleFavoriteQuote(favoriteQuote)
+
+            handleFavoriteAnimation(favoriteQuote)
+
+        }
 
         _viewModel.liveFavoriteError().removeObservers(viewLifecycleOwner)
 
@@ -136,7 +170,6 @@ class MainFragment: BaseFragment(), IClicklister {
 
             }
         }
-
 
         _viewModel.liveQuoteDeleted().removeObservers(viewLifecycleOwner)
 
@@ -167,25 +200,6 @@ class MainFragment: BaseFragment(), IClicklister {
                 )
 
             }
-        }
-
-
-        _viewModel.liveQuotes().observe(viewLifecycleOwner) { quotes ->
-
-            handleEmptyState(quotes)
-
-            _binding.textViewQuotesCount.text =
-                getString(R.string.quotes_saved, quotes.size)
-
-            _binding.recyclerViewQuotes.adapter =
-                QuoteAdapter(quotes).apply {
-
-                    inter = this@MainFragment
-
-                    updateFavorite(
-                        _viewModel.liveFavoriteQuote().value?.id
-                    )
-                }
         }
     }
 
@@ -269,5 +283,43 @@ class MainFragment: BaseFragment(), IClicklister {
 
             }
         )
+    }
+
+    private fun handleQuoteAnimation(
+        quotes: ArrayList<SQuotes>
+    ) {
+
+        if (_hasAnimatedQuotes) return
+
+        if (quotes.isEmpty()) return
+
+        _hasAnimatedQuotes = true
+
+        _binding.recyclerViewQuotes.animateQuoteEntrance()
+
+    }
+
+    private fun handleFavoriteAnimation(
+        favoriteQuote: SQuotes?
+    ) {
+
+        val currentFavoriteId = favoriteQuote?.id
+
+        if (_hasLoadedFavorite &&
+            _previousFavoriteId != currentFavoriteId
+        ) {
+
+            _binding.textViewFavoriteQuote.animateFavoriteQuote()
+
+            _binding.textViewFavoriteAuthor.animateFavoriteQuote(
+                80L
+            )
+
+        }
+
+        _previousFavoriteId = currentFavoriteId
+
+        _hasLoadedFavorite = true
+
     }
 }
