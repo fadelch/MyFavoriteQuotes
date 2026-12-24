@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.example.myfavoritequotes.landing.viewmodels.ExportViewModel
 import com.example.myfavoritequotes.base.extensions.openWebsite
+import com.example.myfavoritequotes.base.extensions.animateButtonPress
 class SettingsFragment : BaseFragment() {
 
     private lateinit var _binding: FragmentSettingsBinding
@@ -72,6 +73,8 @@ class SettingsFragment : BaseFragment() {
     private fun setview() {
 
         updateCollectionButtons()
+
+        handleButtonAnimations()
 
     }
 
@@ -407,6 +410,23 @@ class SettingsFragment : BaseFragment() {
         }
 
         updateCollectionButtons()
+
+    }
+    private fun handleButtonAnimations() {
+
+        _binding.imageButtonBack.animateButtonPress(0.90f)
+
+        _binding.buttonLightMode.animateButtonPress(0.92f)
+
+        _binding.buttonDarkMode.animateButtonPress(0.92f)
+
+        _binding.buttonSystemMode.animateButtonPress(0.92f)
+
+        _binding.buttonExportQuotes.animateButtonPress()
+
+        _binding.buttonClearAllQuotes.animateButtonPress()
+
+        _binding.buttonPortfolio.animateButtonPress(0.95f)
 
     }
 }
