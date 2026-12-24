@@ -90,4 +90,39 @@
     <string name="loading_quote">Finding a quote…</string>
 
     <string name="random_quote_error">Could not load a quote. Please try again.</string>
+
+    <!-- Settings Screen -->
+
+    <string name="my_collection">My collection</string>
+
+    <string name="saved_quotes">Saved quotes</string>
+
+    <string name="clear_all_quotes">Clear all quotes</string>
+
+    <string name="clear_all_description">Permanently remove all saved quotes and your favorite.</string>
+
+    <string name="quotes_cleared_successfully">All quotes deleted successfully</string>
+
+    <string name="quotes_clear_failed">Failed to delete quotes. Please try again.</string>
+
+    <!-- Settings Errors -->
+
+    <string name="quotes_count_failed">Failed to retrieve saved quotes count.</string>
+
+    <string name="settings_favorite_failed">Failed to retrieve your favorite quote.</string>
+    <string name="settings_favorite_hint">Choose a favorite from your collection.</string>
+    <string name="quotes_cleared_cleanup_failed">All quotes deleted, but the favorite preference could not be cleared.</string>
+
+    <!-- Theme Selection -->
+
+    <string name="light_mode">Light mode</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="system_mode">System default</string>
+
+    <!-- Theme Errors -->
+
+    <string name="theme_load_failed">Failed to load theme preference.</string>
+    <string name="theme_save_failed">Failed to save theme preference.</string>
+
+
 </resources>
