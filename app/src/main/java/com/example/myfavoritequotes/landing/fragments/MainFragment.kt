@@ -53,11 +53,15 @@ class MainFragment: BaseFragment(), IClicklister {
     }
 
     private fun setlistener() {
+
         _binding.buttonAddQuote.setOnClickListener {
+
             findNavController().navigate(
                 R.id.action_mainFragment_to_addQuoteFragment
             )
+
         }
+
         _binding.cardViewFavorite.setOnClickListener {
 
             _viewModel.liveFavoriteQuote().value?.let { favoriteQuote ->
@@ -69,10 +73,19 @@ class MainFragment: BaseFragment(), IClicklister {
 
             }
         }
+
         _binding.fabRandomQuote.setOnClickListener {
 
             findNavController().navigate(
                 R.id.action_mainFragment_to_randomQuoteFragment
+            )
+
+        }
+
+        _binding.imageButtonSettings.setOnClickListener {
+
+            findNavController().navigate(
+                R.id.action_mainFragment_to_settingsFragment
             )
 
         }

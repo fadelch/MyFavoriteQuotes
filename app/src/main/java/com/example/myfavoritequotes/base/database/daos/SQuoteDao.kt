@@ -21,5 +21,10 @@ interface SQuoteDao {
     @Query("SELECT * FROM QUOTES WHERE id = :id")
     suspend fun getQuoteById(id: Long): SQuotes?
 
+    @Query("SELECT COUNT(*) FROM QUOTES")
+    suspend fun getQuotesCount(): Int
+
+
+
 
 }

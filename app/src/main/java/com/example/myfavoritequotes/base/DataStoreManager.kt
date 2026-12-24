@@ -11,9 +11,14 @@ object DataStoreManager {
     private const val _PREF_DATASTORE_APP_NAME =
         "quotes_datastore"
 
+    const val PREF_KEY_THEME_MODE = "theme_mode"
+
     const val PREF_KEY_FAVORITE_QUOTE_ID =
         "favorite_quote_id"
 
+    const val THEME_SYSTEM = 0
+    const val THEME_LIGHT = 1
+    const val THEME_DARK = 2
     val Context.dataStore by preferencesDataStore(
         name = _PREF_DATASTORE_APP_NAME
     )
@@ -63,5 +68,28 @@ object DataStoreManager {
                 preferences.remove(key)
             }
         }
+    }
+    suspend fun setThemeMode(
+        context: Context,
+        value: Int,
+        key: Preferences.Key<Int>
+    ) {
+
+        context.dataStore.edit { preferences ->
+
+            preferences[key] = value
+
+        }
+    }
+    suspend fun getThemeMode(
+        context: Context,
+        key: Preferences.Key<Int>
+    ): Int {
+
+        val preferences = context.dataStore.data.first()
+
+        val themeMode = preferences[key] ?: THEME_SYSTEM
+
+        return themeMode
     }
 }
