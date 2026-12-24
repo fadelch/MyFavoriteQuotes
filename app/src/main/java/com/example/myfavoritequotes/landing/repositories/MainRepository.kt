@@ -124,4 +124,49 @@ class MainRepository {
             onFinish(isSuccess)
         }
     }
+    fun deleteQuote(
+        viewModelScope: CoroutineScope,
+        context: Context,
+        quoteId: Long,
+        onFinish:(isDeleted: Boolean,favoriteCleanupFailed: Boolean)-> Unit
+    ){
+        val appContext = context.applicationContext
+
+        viewModelScope.launch {
+            val isDeleted = try{
+                val db = AppDatabase.getDatabase(appContext)
+                val deletedRows = db.quoteDao().deleteQuoteById(quoteId)
+
+                deletedRows>0
+            }catch (e: CancellationException){
+                throw e
+            }
+            catch (e: Exception){
+                Log.e("MainRepository", "Failed to delete quote", e)
+
+                false
+            }
+            if(!isDeleted){
+                onFinish(false,false)
+                return@launch
+            }
+            val favoriteCleanupFailed = try {
+                DataStoreManager.clearFavoriteQuoteIdFmatches(
+                    appContext,
+                    quoteId,
+                    longPreferencesKey(
+                        DataStoreManager.PREF_KEY_FAVORITE_QUOTE_ID
+                    )
+                )
+                false
+            }catch (e: CancellationException){
+                throw e
+            }
+            catch (e: Exception){
+                Log.e("MainRepository", "Failed to clear favorite ID", e)
+                true
+            }
+            onFinish(true,favoriteCleanupFailed)
+        }
+    }
 }

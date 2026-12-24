@@ -1,7 +1,6 @@
 package com.example.myfavoritequotes.landing.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,6 +15,7 @@ import com.example.myfavoritequotes.landing.adapters.QuoteAdapter
 import com.example.myfavoritequotes.base.extensions.showQuoteDialog
 import com.example.myfavoritequotes.base.extensions.showToast
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myfavoritequotes.base.extensions.showConfirmationDialog
 class MainFragment: BaseFragment(), IClicklister {
     private lateinit var  _binding: FragmentMainBinding
     private  val _viewModel: MainViewModel by viewModels()
@@ -91,6 +91,8 @@ class MainFragment: BaseFragment(), IClicklister {
                 }
         }
 
+
+
         _viewModel.liveFavoriteQuote().removeObservers(viewLifecycleOwner)
 
         _viewModel.liveFavoriteQuote().observe(viewLifecycleOwner) { favoriteQuote ->
@@ -100,6 +102,8 @@ class MainFragment: BaseFragment(), IClicklister {
             adapter?.updateFavorite(favoriteQuote?.id)
             handleFavoriteQuote(favoriteQuote)
         }
+
+
         _viewModel.liveFavoriteError().removeObservers(viewLifecycleOwner)
 
         _viewModel.liveFavoriteError().observe(viewLifecycleOwner) { error ->
@@ -112,6 +116,39 @@ class MainFragment: BaseFragment(), IClicklister {
 
             }
         }
+
+
+        _viewModel.liveQuoteDeleted().removeObservers(viewLifecycleOwner)
+
+        _viewModel.liveQuoteDeleted().observe(viewLifecycleOwner) { isDeleted ->
+
+            if (!_viewModel.consumeDeleteResult()) return@observe
+
+            if (isDeleted) {
+
+                if (_viewModel.favoriteCleanupFailed()) {
+
+                    showToast(
+                        getString(R.string.quote_deleted_cleanup_failed)
+                    )
+
+                } else {
+
+                    showToast(
+                        getString(R.string.quote_deleted_successfully)
+                    )
+
+                }
+
+            } else {
+
+                showToast(
+                    getString(R.string.quote_delete_failed)
+                )
+
+            }
+        }
+
 
         _viewModel.liveQuotes().observe(viewLifecycleOwner) { quotes ->
 
@@ -196,9 +233,21 @@ class MainFragment: BaseFragment(), IClicklister {
 
     override fun onItemLongClick(quote: SQuotes) {
 
+        if (_viewModel.isDeleting()) return
+
         _viewModel.quote = quote
 
-        Log.d("MainFragment", "Long click: ${quote.id}")
+        showConfirmationDialog(
+            getString(R.string.delete_quote),
+            getString(R.string.delete_quote_message),
+            onConfirm = {
 
+                _viewModel.deleteQuote(
+                    requireContext(),
+                    quote.id
+                )
+
+            }
+        )
     }
 }

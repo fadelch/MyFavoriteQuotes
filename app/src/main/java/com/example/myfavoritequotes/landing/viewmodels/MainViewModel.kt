@@ -13,6 +13,7 @@ class MainViewModel : ViewModel() {
     private val _liveQuotes = MutableLiveData<ArrayList<SQuotes>>()
     private val _liveFavoriteQuote = MutableLiveData<SQuotes?>()
     private val _liveFavoriteError = MutableLiveData<Int?>()
+    private val _liveQuoteDeleted = MutableLiveData<Boolean>()
 
 
     fun liveFavoriteError() = _liveFavoriteError
@@ -20,11 +21,22 @@ class MainViewModel : ViewModel() {
     fun liveFavoriteQuote() = _liveFavoriteQuote
     fun liveQuotes() = _liveQuotes
 
+    fun liveQuoteDeleted()  = _liveQuoteDeleted
+
     private var _isFavoriteBusy = false
 
     private var _favoriteLoaded = false
 
     var quote: SQuotes?=null
+
+    private var _isDeleting = false
+
+    private var _favoriteCleanupFailed = false
+
+    private var _hasNewDeleteResult = false
+
+    fun isDeleting() = _isDeleting
+    fun favoriteCleanupFailed() = _favoriteCleanupFailed
 
     fun getQuotes(context: Context){
         _repository.getAllQuotes(viewModelScope,context, onFinish = {quotes->
@@ -150,6 +162,52 @@ class MainViewModel : ViewModel() {
             setFavoriteQuote(context, quote)
 
         }
+    }
+
+    fun deleteQuote(context: Context,quoteId: Long){
+        if(_isDeleting)return
+
+        if(_isFavoriteBusy){
+            _liveFavoriteError.value = R.string.favorite_busy
+            return
+        }
+        _isDeleting= true
+        _isFavoriteBusy = true
+        _favoriteCleanupFailed = false
+
+        val appContext = context.applicationContext
+
+        _repository.deleteQuote(
+            viewModelScope,
+            appContext,
+            quoteId,
+            onFinish = {isDeleted, favoriteCleanupFailed ->
+                _isDeleting = false
+                _isFavoriteBusy  = false
+                _favoriteCleanupFailed = favoriteCleanupFailed
+
+                if(isDeleted){
+                    if(_liveFavoriteQuote.value?.id == quoteId){
+                        _liveFavoriteQuote.value = null
+                    }
+                    if(quote?.id == quoteId){
+                        quote = null
+                    }
+                    getQuotes(appContext)
+                }
+                _hasNewDeleteResult = true
+                _liveQuoteDeleted.value = isDeleted
+            }
+        )
+    }
+
+    fun consumeDeleteResult(): Boolean {
+
+        if (!_hasNewDeleteResult) return false
+
+        _hasNewDeleteResult = false
+
+        return true
     }
 
     fun clearFavoriteError() {

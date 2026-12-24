@@ -94,4 +94,5 @@ class AddQuoteViewModel : ViewModel() {
         _hasNewResult= false
         return true
     }
+
 }
