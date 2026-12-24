@@ -69,6 +69,13 @@ class MainFragment: BaseFragment(), IClicklister {
 
             }
         }
+        _binding.fabRandomQuote.setOnClickListener {
+
+            findNavController().navigate(
+                R.id.action_mainFragment_to_randomQuoteFragment
+            )
+
+        }
     }
 
     private fun setObserves() {

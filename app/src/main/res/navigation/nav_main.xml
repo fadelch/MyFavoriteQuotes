@@ -6,11 +6,15 @@
     android:id="@+id/nav_main"
     app:startDestination="@id/mainFragment">
 
+    <!-- Main Fragment -->
+
     <fragment
         android:id="@+id/mainFragment"
         android:name="com.example.myfavoritequotes.landing.fragments.MainFragment"
         android:label="@string/app_name"
         tools:layout="@layout/fragment_main">
+
+        <!-- Navigate to Add Quote -->
 
         <action
             android:id="@+id/action_mainFragment_to_addQuoteFragment"
@@ -20,12 +24,32 @@
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
 
+        <!-- Navigate to Random Quote -->
+
+        <action
+            android:id="@+id/action_mainFragment_to_randomQuoteFragment"
+            app:destination="@id/randomQuoteFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
     </fragment>
+
+    <!-- Add Quote Fragment -->
 
     <fragment
         android:id="@+id/addQuoteFragment"
         android:name="com.example.myfavoritequotes.landing.fragments.AddQuoteFragment"
         android:label="@string/add_quote"
         tools:layout="@layout/fragment_add_quote" />
+
+    <!-- Random Quote Fragment -->
+
+    <fragment
+        android:id="@+id/randomQuoteFragment"
+        android:name="com.example.myfavoritequotes.landing.fragments.RandomQuoteFragment"
+        android:label="@string/random_quote_title"
+        tools:layout="@layout/fragment_random_quote" />
 
 </navigation>
