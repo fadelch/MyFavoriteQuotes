@@ -80,4 +80,14 @@
     <string name="quote_deleted_cleanup_failed">Quote deleted, but the favorite preference could not be cleared.</string>
 
     <string name="favorite_busy">Please wait for the favorite operation to finish and try again.</string>
+
+    <!-- Random Quote Screen -->
+
+    <string name="random_quote_title">Random quote</string>
+
+    <string name="another_quote">Another quote</string>
+
+    <string name="loading_quote">Finding a quote…</string>
+
+    <string name="random_quote_error">Could not load a quote. Please try again.</string>
 </resources>

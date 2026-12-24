@@ -1,8 +1,16 @@
+import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
 }
+val envFile = rootProject.file(".env")
+val envProperties = Properties()
 
+if (envFile.exists()) {
+    envFile.inputStream().use {
+        envProperties.load(it)
+    }
+}
 android {
     namespace = "com.example.myfavoritequotes"
     compileSdk {
@@ -10,6 +18,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     defaultConfig {
@@ -20,6 +29,9 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val apiKey = envProperties.getProperty("API_NINJAS_KEY", "")
+
+        buildConfigField("String", "API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -57,4 +69,7 @@ dependencies {
 
     // Jetpack DataStore
     implementation(libs.androidx.datastore.preferences)
+    // Retrofit API
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.converter.gson)
 }
