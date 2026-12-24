@@ -125,4 +125,36 @@
     <string name="theme_save_failed">Failed to save theme preference.</string>
 
 
+    <!-- Export Quotes -->
+
+    <string name="export_quotes">Export quotes</string>
+
+    <string name="export_description">Save your collection as a text file on your device.</string>
+
+    <string name="export_success">Quotes exported successfully</string>
+
+    <string name="export_failed">Failed to export quotes. Please try again.</string>
+
+    <string name="export_empty">No quotes available to export.</string>
+
+    <string name="export_file_name">MyFavoriteQuotes.txt</string>
+
+    <!-- Export Loading -->
+    <string name="exporting_quotes">Exporting quotes…</string>
+    <!-- Developer Footer -->
+
+    <string name="made_with">Made with</string>
+
+    <string name="developer_name" translatable="false">Fadel Chaaban</string>
+
+    <string name="made_by">by</string>
+
+    <string name="love">Love</string>
+
+    <string name="visit_portfolio">Visit my portfolio</string>
+
+    <string name="portfolio_url" translatable="false">https://fadel-chaaban-portfolio.netlify.app/</string>
+
+    <string name="browser_error">No application available to open this link.</string>
+
 </resources>

@@ -30,8 +30,6 @@
             android:contentDescription="@string/back"
             android:padding="12dp" />
 
-        <!-- Settings Title -->
-
         <!-- Settings Title and Theme Buttons -->
 
         <LinearLayout
@@ -240,7 +238,6 @@
 
         <!-- Collection Title -->
 
-
         <TextView
             android:id="@+id/textViewCollectionTitle"
             android:layout_width="wrap_content"
@@ -290,6 +287,57 @@
             android:layout_marginTop="12dp"
             android:background="@color/divider" />
 
+        <!-- Export Quotes Button -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonExportQuotes"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/export_quotes"
+            android:textColor="@color/on_secondary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:backgroundTint="@color/secondary"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_export"
+            app:iconTint="@color/on_secondary"
+            app:iconGravity="textStart"
+            app:iconSize="22dp"
+            app:iconPadding="10dp"
+            app:elevation="0dp" />
+
+        <!-- Export ProgressBar -->
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressBarExport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            android:contentDescription="@string/exporting_quotes"
+            app:indicatorColor="@color/primary"
+            app:trackColor="@color/secondary"
+            app:trackThickness="4dp"
+            app:trackCornerRadius="2dp" />
+
+        <!-- Export Description -->
+
+        <TextView
+            android:id="@+id/textViewExportDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/export_description"
+            android:textSize="13sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp" />
+
         <!-- Clear All Quotes Button -->
 
         <com.google.android.material.button.MaterialButton
@@ -322,6 +370,107 @@
             android:textColor="@color/text_secondary"
             android:gravity="center"
             android:lineSpacingExtra="2dp" />
+
+        <!-- Flexible Space -->
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Developer Footer -->
+
+        <LinearLayout
+            android:id="@+id/layoutDeveloperFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <!-- Divider -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <!-- Developer Signature -->
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:baselineAligned="false">
+
+                <!-- Made With -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/made_with"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <!-- Heart Icon -->
+
+                <ImageView
+                    android:id="@+id/imageViewDeveloperHeart"
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:src="@drawable/ic_heart_filled"
+                    android:contentDescription="@string/love"
+                    app:tint="@color/favorite" />
+
+                <!-- By -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/made_by"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+                <!-- Developer Name -->
+
+                <TextView
+                    android:id="@+id/textViewDeveloperName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="@string/developer_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- Portfolio Button -->
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonPortfolio"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginTop="2dp"
+                android:text="@string/visit_portfolio"
+                android:textColor="@color/primary"
+                android:textSize="14sp"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_external_link"
+                app:iconSize="17dp"
+                app:iconTint="@color/primary"
+                app:iconGravity="textEnd"
+                app:iconPadding="6dp"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
