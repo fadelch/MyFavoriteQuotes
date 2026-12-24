@@ -70,4 +70,14 @@
     <string name="favorite_save_failed">Failed to save your favorite. Please try again.</string>
 
     <string name="favorite_clear_failed">Failed to remove your favorite. Please try again.</string>
+
+    <!-- Delete Quote Messages -->
+
+    <string name="quote_deleted_successfully">Quote deleted successfully</string>
+
+    <string name="quote_delete_failed">Failed to delete quote. Please try again.</string>
+
+    <string name="quote_deleted_cleanup_failed">Quote deleted, but the favorite preference could not be cleared.</string>
+
+    <string name="favorite_busy">Please wait for the favorite operation to finish and try again.</string>
 </resources>

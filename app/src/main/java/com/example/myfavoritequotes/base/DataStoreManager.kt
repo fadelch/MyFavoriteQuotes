@@ -52,4 +52,16 @@ object DataStoreManager {
 
         }
     }
+
+    suspend fun clearFavoriteQuoteIdFmatches(
+        context: Context,
+        quoteId:Long,
+        key: Preferences.Key<Long>
+    ){
+        context.dataStore.edit {preferences ->
+            if (preferences[key] == quoteId){
+                preferences.remove(key)
+            }
+        }
+    }
 }
