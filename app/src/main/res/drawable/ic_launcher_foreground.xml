@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1728"
+    android:viewportHeight="1728">
+
+    <!-- Center the original logo coordinates on the launcher canvas. -->
+    <group
+        android:translateX="237"
+        android:translateY="237">
+
+        <!-- Coral heart -->
+        <path
+            android:fillColor="#FD6859"
+            android:pathData="M627,466 C589,307 348,317 342,500 C336,670 592,664 627,872 C662,664 918,670 912,500 C906,317 665,307 627,466 Z M627,492 C586,403 471,398 443,482 C405,605 618,655 627,833 C636,655 849,605 811,482 C783,398 668,403 627,492 Z"
+            android:fillType="evenOdd" />
+
+        <!-- Upper pages -->
+        <path
+            android:fillColor="#FFF0D0"
+            android:pathData="M250,719 L289,641 Q290,638 295,639 C395,638 514,701 603,833 C497,736 360,693 254,722 Q249,723 250,719 Z M1004,719 L965,641 Q964,638 959,639 C859,638 740,701 651,833 C757,736 894,693 1000,722 Q1005,723 1004,719 Z" />
+
+        <!-- Lower pages and spine -->
+        <path
+            android:fillColor="#FFF0D0"
+            android:pathData="M194,854 L231,768 Q232,765 236,764 C375,715 541,769 627,872 C713,769 879,715 1018,764 Q1022,765 1023,768 L1060,854 Q1061,859 1056,857 C908,803 745,808 645,883 Q627,895 609,883 C509,808 346,803 198,857 Q193,859 194,854 Z" />
+
+    </group>
+</vector>
