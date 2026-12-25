@@ -308,11 +308,12 @@ class SettingsFragment : BaseFragment() {
         if (count != null) {
 
             _binding.textViewQuotesCount.text =
-                count.toString()
+                getString(R.string.quotes_count_value, count)
 
         } else {
 
-            _binding.textViewQuotesCount.text = "—"
+            _binding.textViewQuotesCount.text =
+                getString(R.string.quotes_count_unavailable)
 
         }
     }

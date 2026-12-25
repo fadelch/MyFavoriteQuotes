@@ -44,6 +44,7 @@
 
         <!-- Quote Label -->
 
+
         <TextView
             android:id="@+id/textViewQuoteLabel"
             android:layout_width="wrap_content"
@@ -52,8 +53,7 @@
             android:text="@string/quote_text"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:labelFor="@id/editTextQuote" />
+            android:textStyle="bold" />
 
         <!-- Quote Input Container -->
 
@@ -75,6 +75,7 @@
                 android:background="@null"
                 android:gravity="top|start"
                 android:hint="@string/quote_hint"
+                android:importantForAutofill="no"
                 android:inputType="textMultiLine|textCapSentences"
                 android:maxLength="500"
                 android:textColor="@color/text_primary"
@@ -100,6 +101,8 @@
 
         <!-- Author Label -->
 
+        <!-- Author Label -->
+
         <TextView
             android:id="@+id/textViewAuthorLabel"
             android:layout_width="wrap_content"
@@ -108,8 +111,7 @@
             android:text="@string/author_name"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
-            android:textStyle="bold"
-            android:labelFor="@id/editTextAuthor" />
+            android:textStyle="bold" />
 
         <!-- Author EditText -->
 
@@ -121,6 +123,7 @@
             android:layout_marginTop="10dp"
             android:background="@drawable/bg_quote_input"
             android:hint="@string/author_hint"
+            android:importantForAutofill="no"
             android:inputType="textCapWords|textPersonName"
             android:maxLines="1"
             android:imeOptions="actionDone"
