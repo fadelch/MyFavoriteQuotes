@@ -31,7 +31,35 @@ class MainActivity : AppCompatActivity() {
 
         enableEdgeToEdge()
 
-        // Keep the rest of your existing code
+        _binding = ActivityMainBinding.inflate(layoutInflater)
+
+        setContentView(_binding.root)
+
+        setObserves()
+
+        if (_viewModel.liveThemeMode().value == null) {
+
+            _viewModel.getThemeMode(applicationContext)
+
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+            findViewById(R.id.main)
+        ) { v, insets ->
+
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            v.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            insets
+        }
     }
 
     private fun setObserves() {
