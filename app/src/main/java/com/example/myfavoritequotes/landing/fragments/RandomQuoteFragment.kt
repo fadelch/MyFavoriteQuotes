@@ -63,8 +63,6 @@ class RandomQuoteFragment : BaseFragment() {
 
         _binding.buttonAnotherQuote.setOnClickListener {
 
-            _binding.switchFavorite.isChecked = false
-
             _viewModel.getRandomQuote()
 
         }
@@ -272,6 +270,8 @@ class RandomQuoteFragment : BaseFragment() {
         val animation = _binding.textViewRandomQuote.animateRandomQuote(
             _binding.textViewRandomAuthor,
             onChange = {
+
+                _binding.switchFavorite.isChecked = false
 
                 _previousQuote = quote
 

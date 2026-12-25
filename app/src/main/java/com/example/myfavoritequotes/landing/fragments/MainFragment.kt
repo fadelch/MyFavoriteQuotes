@@ -127,7 +127,11 @@ class MainFragment: BaseFragment(), IClicklister {
             handleEmptyState(quotes)
 
             _binding.textViewQuotesCount.text =
-                getString(R.string.quotes_saved, quotes.size)
+                resources.getQuantityString(
+                    R.plurals.quotes_saved,
+                    quotes.size,
+                    quotes.size
+                )
 
             _binding.recyclerViewQuotes.adapter =
                 QuoteAdapter(quotes).apply {

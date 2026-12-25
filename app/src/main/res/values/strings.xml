@@ -7,7 +7,12 @@
     <string name="favorite_hint">Tap a heart to choose one.</string>
 
     <string name="all_quotes">All quotes</string>
-    <string name="quotes_saved">%1$d saved</string>
+    <!-- Saved Quotes Plural -->
+
+    <plurals name="quotes_saved">
+        <item quantity="one">%1$d quote saved</item>
+        <item quantity="other">%1$d quotes saved</item>
+    </plurals>
     <string name="toggle_favorite">Toggle favorite</string>
     <string name="forever_is_composed_of_nows">“Forever is composed of nows.”</string>
 
@@ -34,7 +39,6 @@
 
     <string name="error_empty_quote">Please enter a quote</string>
     <string name="error_empty_author">Please enter the author name</string>
-    <string name="validation_success">All fields are valid</string>
 
     <!-- Confirmation Dialog -->
 
@@ -156,5 +160,10 @@
     <string name="portfolio_url" translatable="false">https://fadel-chaaban-portfolio.netlify.app/</string>
 
     <string name="browser_error">No application available to open this link.</string>
+
+    <!-- Collection Count -->
+
+    <string name="quotes_count_value">%1$d</string>
+    <string name="quotes_count_unavailable">—</string>
 
 </resources>
