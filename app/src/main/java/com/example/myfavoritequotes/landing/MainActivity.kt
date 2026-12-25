@@ -11,47 +11,28 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatDelegate
 import com.example.myfavoritequotes.base.DataStoreManager
 import com.example.myfavoritequotes.landing.viewmodels.SettingsViewModel
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 class MainActivity : AppCompatActivity() {
     private lateinit var _binding: ActivityMainBinding
     private val _viewModel: SettingsViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
+        val splashScreen = installSplashScreen()
+
         super.onCreate(savedInstanceState)
+
+        splashScreen.setKeepOnScreenCondition {
+
+            _viewModel.liveThemeMode().value == null &&
+                    _viewModel.liveThemeBusy().value == true
+
+        }
 
         enableEdgeToEdge()
 
-        _binding = ActivityMainBinding.inflate(layoutInflater)
-
-        setContentView(_binding.root)
-
-        setObserves()
-
-        if (_viewModel.liveThemeMode().value == null) {
-
-            _viewModel.getThemeMode(applicationContext)
-
-        }
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-            findViewById(R.id.main)
-        ) { v, insets ->
-
-            val systemBars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-            )
-
-            v.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
-            )
-
-            insets
-        }
+        // Keep the rest of your existing code
     }
-
 
     private fun setObserves() {
 

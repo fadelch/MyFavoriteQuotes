@@ -1,6 +1,5 @@
-package com.example.landing.viewmodels
+package com.example.myfavoritequotes.landing.viewmodels
 
-import com.example.myfavoritequotes.landing.viewmodels.AddQuoteViewModel
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
